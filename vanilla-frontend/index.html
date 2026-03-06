@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IdeaValidator AI | Validate Your Micro-SaaS Idea in Seconds</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <nav>
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i data-lucide="rocket"></i>
+                </div>
+                <span>IdeaValidator</span>
+            </a>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How it Works</a>
+                <a href="login.html">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+
+            <button class="mobile-toggle" id="mobileToggle">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it Works</a>
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 1rem 0;">
+            <a href="login.html">Login</a>
+            <a href="register.html" class="btn btn-primary">Get Started</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="section hero">
+            <div class="container text-center">
+                <div class="animate-fade-up">
+                    <span class="badge">Scale Your Next SaaS with Confidence</span>
+                    <h1 class="gradient-text" style="font-size: clamp(2.5rem, 8vw, 4.5rem); margin-top: 1.5rem;">
+                        Validate Your AI Startup <br>
+                        Idea in Seconds.
+                    </h1>
+                    <p style="color: var(--text-muted); max-width: 700px; margin: 2rem auto; font-size: 1.1rem;">
+                        Our AI-powered engine analyzes your Micro-SaaS concept against market trends, 
+                        competitors, and scalability metrics to give you a definitive validation score.
+                    </p>
+                    <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 3rem; flex-wrap: wrap;">
+                        <a href="register.html" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                            Start Validating Free <i data-lucide="arrow-right"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                            View Live Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Glow Effect -->
+            <div class="hero-glow"></div>
+        </section>
+
+        <!-- Features Grid -->
+        <section id="features" class="section">
+            <div class="container">
+                <h2 class="text-center" style="margin-bottom: 4rem;">Powerful Validation Suite</h2>
+                <div class="grid-3">
+                    <div class="feature-card animate-fade-up">
+                        <div class="feature-icon" style="color: #fbbf24;"><i data-lucide="zap"></i></div>
+                        <h3>Instant Analysis</h3>
+                        <p>Get deep insights into your business idea in under 30 seconds with GPT-4 powered analysis.</p>
+                    </div>
+                    <div class="feature-card animate-fade-up" style="animation-delay: 0.1s;">
+                        <div class="feature-icon" style="color: #10b981;"><i data-lucide="shield"></i></div>
+                        <h3>Market Risk Check</h3>
+                        <p>Identify potential legal and market saturation risks before you write a single line of code.</p>
+                    </div>
+                    <div class="feature-card animate-fade-up" style="animation-delay: 0.2s;">
+                        <div class="feature-icon" style="color: #3b82f6;"><i data-lucide="globe"></i></div>
+                        <h3>Scalability Forecast</h3>
+                        <p>Predict your growth potential based on current SaaS benchmarks and tech stacks.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="section">
+            <div class="container">
+                <div class="cta-box text-center">
+                    <h2>Ready to validate your next big idea?</h2>
+                    <p style="margin-bottom: 2.5rem; opacity: 0.9;">Join 500+ users who have already found their profitable niche.</p>
+                    <a href="register.html" class="btn" style="background: white; color: var(--primary); font-weight: 700; padding: 1rem 3rem;">
+                        Get Started Now
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="padding: 4rem 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+        <div class="container">
+            <p>&copy; 2026 IdeaValidator AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

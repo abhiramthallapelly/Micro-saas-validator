@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | IdeaValidator AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="dashboard-bg">
+    <nav>
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i data-lucide="rocket"></i></div>
+                <span>IdeaValidator</span>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="dashboard.html" class="active-link"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <div class="user-profile" id="userProfile">
+                    <div class="user-info">
+                        <span id="userName" class="user-name">Loading...</span>
+                        <span id="userEmail" class="user-email">...</span>
+                    </div>
+                    <button id="logoutBtn" class="logout-btn">
+                        <i data-lucide="log-out"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button class="mobile-toggle" id="mobileToggle">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="container py-24">
+        <header class="dashboard-header animate-fade-up">
+            <div>
+                <h1 id="welcomeText">Welcome back!</h1>
+                <p class="text-muted">Manage and validate your Micro-SaaS concepts</p>
+            </div>
+            <button class="btn btn-primary" id="newIdeaBtn">
+                <i data-lucide="plus"></i> New Idea
+            </button>
+        </header>
+
+        <!-- Ideas Grid -->
+        <div id="ideasGrid" class="grid-3 animate-fade-up" style="animation-delay: 0.1s;">
+            <!-- Ideas will be injected here by JS -->
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+        </div>
+
+        <!-- Empty State (Hidden by default) -->
+        <div id="emptyState" class="empty-state hidden">
+            <div class="empty-icon"><i data-lucide="rocket"></i></div>
+            <h3>No ideas yet</h3>
+            <p>Ready to start your next big thing?</p>
+            <button class="btn btn-outline" onclick="openNewIdeaModal()">Submit your first idea</button>
+        </div>
+    </main>
+
+    <!-- New Idea Modal -->
+    <div id="modalOverlay" class="modal-overlay hidden">
+        <div class="modal auth-card">
+            <div class="modal-header">
+                <h2>Submit New Idea</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <form id="ideaForm" class="auth-form">
+                <div class="form-group">
+                    <label>Idea Title</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="ideaTitle" placeholder="e.g. AI Content Generator for LinkedIn" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="ideaDesc" class="input-wrapper" rows="5"
+                        placeholder="Describe your idea, target audience, and key features..." required
+                        style="width: 100%; border-radius: var(--radius-md); background: var(--bg-card); border: 1px solid var(--border); color: white; padding: 1rem; resize: none;"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Validate Idea</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Analysis Result Modal -->
+    <div id="analysisOverlay" class="modal-overlay hidden">
+        <div class="modal analysis-card">
+            <div class="modal-header">
+                <h2 id="analysisTitle">Analysis Result</h2>
+                <button class="close-modal" onclick="closeAnalysis()">&times;</button>
+            </div>
+            <div id="analysisContent" class="analysis-body">
+                <!-- Analysis data injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
