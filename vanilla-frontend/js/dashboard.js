@@ -49,9 +49,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             card.className = 'idea-card animate-fade-up';
             card.innerHTML = `
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
-                    <h3 class="gradient-text">${idea.title}</h3>
-                    <div style="padding: 0.5rem; background: rgba(59, 130, 246, 0.1); border-radius: 8px;">
-                        <i data-lucide="bar-chart-3" style="width: 16px; height: 16px; color: var(--primary);"></i>
+                    <h3 class="gradient-text" style="flex: 1; margin-right: 1rem;">${idea.title}</h3>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <div style="padding: 0.5rem; background: rgba(59, 130, 246, 0.1); border-radius: 8px;">
+                            <i data-lucide="bar-chart-3" style="width: 16px; height: 16px; color: var(--primary);"></i>
+                        </div>
+                        <button class="delete-btn" data-id="${idea.id}" title="Delete Idea">
+                            <i data-lucide="trash-2" style="width: 16px; height: 16px;"></i>
+                        </button>
                     </div>
                 </div>
                 <p>${idea.description}</p>
@@ -76,6 +81,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         lucide.createIcons();
 
         // Attach listeners to buttons
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                const id = e.currentTarget.dataset.id;
+                if (confirm('Are you sure you want to delete this idea? This cannot be undone.')) {
+                    try {
+                        await window.api.ideas.delete(id);
+                        loadIdeas(); // Refresh grid
+                    } catch (err) {
+                        alert('Failed to delete idea: ' + err.message);
+                    }
+                }
+            });
+        });
+
         document.querySelectorAll('.analyze-btn').forEach(btn => {
             btn.addEventListener('click', async (e) => {
                 const id = e.currentTarget.dataset.id;
@@ -144,50 +163,105 @@ function showAnalysisModal(idea) {
     analysisTitle.textContent = `Analysis: ${idea.title}`;
 
     const analysis = idea.latestAnalysis;
+
+    const getColorClass = (score) => {
+        if (score >= 80) return 'high';
+        if (score >= 50) return 'medium';
+        return 'low';
+    };
+
+    let swotContent = '';
+    if (analysis.swotAnalysis && analysis.swotAnalysis.length > 0) {
+        const positives = analysis.swotAnalysis.filter(s => s.type === 'STRENGTH' || s.type === 'OPPORTUNITY');
+        const improvements = analysis.swotAnalysis.filter(s => s.type === 'WEAKNESS' || s.type === 'THREAT');
+
+        swotContent = `
+            <div class="swot-grid">
+                ${positives.length > 0 ? `
+                <div class="strengths-box mt-4">
+                    <h4><i data-lucide="check-circle" style="width: 20px;"></i> Strengths & Opportunities</h4>
+                    ${positives.map(s => `
+                        <div class="suggestion-item">
+                            <span style="color: var(--text-muted); font-size: 0.9rem;"><strong>${s.type}:</strong> ${s.content}</span>
+                        </div>
+                    `).join('')}
+                </div>` : ''}
+                
+                ${improvements.length > 0 ? `
+                <div class="suggestions-box mt-4">
+                    <h4><i data-lucide="alert-triangle" style="width: 20px;"></i> Suggestions for Improvement</h4>
+                    ${improvements.map(s => `
+                        <div class="suggestion-item-warning">
+                            <span style="color: var(--text-muted); font-size: 0.9rem;"><strong>${s.type}:</strong> ${s.content}</span>
+                        </div>
+                    `).join('')}
+                </div>` : ''}
+            </div>
+        `;
+    }
+
     analysisContent.innerHTML = `
         <div class="analysis-grid">
             <div class="score-card">
                 <h4>Overall Score</h4>
                 <div class="score-value">${analysis.opportunityScore}%</div>
+                <div class="progress-container" style="max-width: 200px; margin: 0.5rem auto 0;">
+                    <div class="progress-bar ${getColorClass(analysis.opportunityScore)}" style="width: ${analysis.opportunityScore}%"></div>
+                </div>
             </div>
+            
+            <div class="recommendation-box" style="margin-top: 0; display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                    <h4 style="margin: 0; font-size: 0.9rem; text-transform: uppercase;">Verdict</h4>
+                    <p style="font-size: 1.25rem; font-weight: 700; color: white;">${analysis.verdict}</p>
+                </div>
+                <i data-lucide="scale" style="width: 32px; height: 32px; color: var(--accent); opacity: 0.5;"></i>
+            </div>
+
             <div class="detail-cards">
                 <div class="detail-item">
-                    <h5>Trend Score</h5>
-                    <p style="font-size: 1.25rem; font-weight: 700; margin-top: 0.5rem; color: var(--text-main);">${analysis.trendScore}/100</p>
+                    <h5>Trend</h5>
+                    <div class="score-header">
+                        <span class="score-num">${analysis.trendScore}/100</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar ${getColorClass(analysis.trendScore)}" style="width: ${analysis.trendScore}%"></div>
+                    </div>
                 </div>
                 <div class="detail-item">
-                    <h5>Competition Score</h5>
-                    <p style="font-size: 1.25rem; font-weight: 700; margin-top: 0.5rem; color: var(--text-main);">${analysis.competitionScore}/100</p>
+                    <h5>Competition</h5>
+                    <div class="score-header">
+                        <span class="score-num">${analysis.competitionScore}/100</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar ${getColorClass(analysis.competitionScore)}" style="width: ${analysis.competitionScore}%"></div>
+                    </div>
                 </div>
                 <div class="detail-item">
-                    <h5>Gap Score</h5>
-                    <p style="font-size: 1.25rem; font-weight: 700; margin-top: 0.5rem; color: var(--text-main);">${analysis.gapScore}/100</p>
+                    <h5>Gap</h5>
+                    <div class="score-header">
+                        <span class="score-num">${analysis.gapScore}/100</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar ${getColorClass(analysis.gapScore)}" style="width: ${analysis.gapScore}%"></div>
+                    </div>
                 </div>
                 <div class="detail-item">
-                    <h5>Uniqueness Score</h5>
-                    <p style="font-size: 1.25rem; font-weight: 700; margin-top: 0.5rem; color: var(--text-main);">${analysis.uniquenessScore}/100</p>
+                    <h5>Uniqueness</h5>
+                    <div class="score-header">
+                        <span class="score-num">${analysis.uniquenessScore}/100</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar ${getColorClass(analysis.uniquenessScore)}" style="width: ${analysis.uniquenessScore}%"></div>
+                    </div>
                 </div>
             </div>
-            <div class="recommendation-box">
-                <h4>Verdict</h4>
-                <p><strong>${analysis.verdict}</strong></p>
-            </div>
-            ${analysis.swotAnalysis && analysis.swotAnalysis.length > 0 ? `
-            <div class="swot-section" style="margin-top: 0.5rem;">
-                <h4 style="margin-bottom: 1rem;">SWOT Analysis</h4>
-                <div class="detail-cards">
-                    ${analysis.swotAnalysis.map(swot => `
-                        <div class="detail-item">
-                            <h5>${swot.type}</h5>
-                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">${swot.content}</p>
-                        </div>
-                    `).join('')}
-                </div>
-            </div>
-            ` : ''}
+            
+            ${swotContent}
         </div>
     `;
 
+    lucide.createIcons();
     analysisOverlay.classList.remove('hidden');
 }
 

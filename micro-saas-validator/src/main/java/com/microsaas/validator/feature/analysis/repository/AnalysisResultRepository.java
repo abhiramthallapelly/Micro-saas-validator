@@ -10,4 +10,6 @@ import java.util.UUID;
 @Repository
 public interface AnalysisResultRepository extends JpaRepository<AnalysisResult, UUID> {
     List<AnalysisResult> findByIdeaIdOrderByCreatedAtDesc(UUID ideaId);
+
+    void deleteByIdeaId(UUID ideaId);
 }

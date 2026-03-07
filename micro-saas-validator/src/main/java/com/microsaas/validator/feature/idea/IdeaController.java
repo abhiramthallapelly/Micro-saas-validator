@@ -9,6 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+
 @RestController
 @RequestMapping("/api/v1/ideas")
 public class IdeaController {
@@ -27,5 +29,11 @@ public class IdeaController {
     @GetMapping
     public ResponseEntity<Page<IdeaDto.Response>> getMyIdeas(Pageable pageable) {
         return ResponseEntity.ok(ideaService.getMyIdeas(pageable));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteIdea(@PathVariable UUID id) {
+        ideaService.deleteIdea(id);
+        return ResponseEntity.noContent().build();
     }
 }

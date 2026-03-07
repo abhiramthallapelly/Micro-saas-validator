@@ -5,6 +5,7 @@ import com.microsaas.validator.modules.auth.domain.User;
 import com.microsaas.validator.feature.idea.dto.IdeaDto;
 import com.microsaas.validator.feature.idea.model.Idea;
 import com.microsaas.validator.feature.idea.repository.IdeaRepository;
+import com.microsaas.validator.feature.analysis.repository.AnalysisResultRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -18,10 +19,13 @@ public class IdeaService {
 
     private final IdeaRepository ideaRepository;
     private final AuthService authService;
+    private final AnalysisResultRepository analysisResultRepository;
 
-    public IdeaService(IdeaRepository ideaRepository, AuthService authService) {
+    public IdeaService(IdeaRepository ideaRepository, AuthService authService,
+            AnalysisResultRepository analysisResultRepository) {
         this.ideaRepository = ideaRepository;
         this.authService = authService;
+        this.analysisResultRepository = analysisResultRepository;
     }
 
     @Transactional
@@ -79,5 +83,13 @@ public class IdeaService {
             throw new RuntimeException("Unauthorized");
         }
         return idea;
+    }
+
+    @Transactional
+    public void deleteIdea(UUID id) {
+        Idea idea = getIdeaEntity(id); // Ensures it exists and user owns it
+        analysisResultRepository.deleteByIdeaId(id);
+        ideaRepository.delete(idea);
+        logger.info("Successfully deleted idea {}", id);
     }
 }

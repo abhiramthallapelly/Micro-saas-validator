@@ -61,6 +61,9 @@ const api = {
         analyze: (id) => api.request(`/ideas/${id}/analysis`, {
             method: 'POST',
         }),
+        delete: (id) => api.request(`/ideas/${id}`, {
+            method: 'DELETE',
+        }),
     }
 };
 

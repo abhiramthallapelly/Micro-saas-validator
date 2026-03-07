@@ -163,6 +163,25 @@ nav {
     background: rgba(255, 255, 255, 0.05);
 }
 
+.delete-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-btn:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--error);
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
 /* Mobile Menu Toggle */
 .mobile-toggle {
     display: none;
@@ -643,4 +662,117 @@ nav {
 
 .text-center {
     text-align: center;
+}
+
+/* Progress Bars */
+.progress-container {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    margin-top: 0.5rem;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease-in-out;
+}
+
+.progress-bar.high {
+    background: var(--accent);
+    /* green */
+}
+
+.progress-bar.medium {
+    background: #f59e0b;
+    /* amber */
+}
+
+.progress-bar.low {
+    background: var(--error);
+    /* red */
+}
+
+.score-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.score-num {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.mt-4 {
+    margin-top: 1.5rem;
+}
+
+/* Suggestions & Strengths */
+.swot-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.suggestions-box {
+    background: rgba(245, 158, 11, 0.05);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+}
+
+.suggestions-box h4 {
+    color: #f59e0b;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.suggestion-item-warning {
+    margin-bottom: 0.75rem;
+    padding-left: 1.5rem;
+    position: relative;
+    color: white;
+}
+
+.suggestion-item-warning::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: #f59e0b;
+}
+
+.strengths-box {
+    background: rgba(16, 185, 129, 0.05);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+}
+
+.strengths-box h4 {
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.suggestion-item {
+    margin-bottom: 0.75rem;
+    padding-left: 1.5rem;
+    position: relative;
+    color: white;
+}
+
+.suggestion-item::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
 }
